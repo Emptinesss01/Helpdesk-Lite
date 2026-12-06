@@ -69,15 +69,27 @@ Foreign keys preserve ticket/user relationships, and indexes support common tick
 12. Create a test employee from **Users**, sign in using that account, then deactivate it. On its next request, that account should be returned to sign-in. Confirm a technician cannot deactivate the last active technician.
 13. Open **Settings** as an employee and update the profile or password; confirm the new password works and the old one no longer does after a password change.
 
-These are manual test steps; PHP and MySQL are not available in the authoring environment, so runtime tests have not yet been executed here.
+## Automated database workflow tests
+
+Start MySQL in XAMPP and make sure the application schema and demo accounts exist. These integration tests use a database transaction and roll back all temporary test users, tickets, comments, and history rows.
+
+From **Command Prompt** in the project folder, run:
+
+```cmd
+set HELPDESK_ALLOW_TEST_DB=1
+C:\xampp\php\php.exe tests\run.php
+```
+
+By default, the test runner uses the same connection settings as the application. Only run it against a local development/test database.
+The suite verifies the demo seed hashes and database persistence/visibility rules; it does not replace the manual browser authentication and role-access checks above.
 
 ## Validation results in this workspace
 
 | Check | Result |
 | --- | --- |
-| VS Code diagnostics | Passed; no errors reported |
+| VS Code diagnostics | Passed; no errors reported in the previous validation pass |
 | Static schema/workflow and authorization checks | Passed |
 | Whitespace checks | Passed |
-| Automated tests | Not run; no VS Code test controller or project test command is configured |
-| PHP syntax/runtime and MySQL import/workflows | Not run; PHP/MySQL are unavailable in the authoring environment |
-| Browser verification and screenshots | Not captured; the app could not be served without PHP/MySQL |
+| PHP syntax checks | Passed for all PHP files with the XAMPP PHP CLI |
+| Automated database workflow tests | Passed; demo hashes, ticket lifecycle, ownership filtering, internal-note visibility, resolution, and history were checked; temporary records were rolled back |
+| Browser verification and screenshots | Not run in this pass; use the manual XAMPP checklist above |

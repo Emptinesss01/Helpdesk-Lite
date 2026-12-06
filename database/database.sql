@@ -74,5 +74,5 @@ CREATE TABLE IF NOT EXISTS ticket_history (
 -- Replace these credentials before exposing the application beyond localhost.
 INSERT IGNORE INTO users (name, email, password_hash, role)
 VALUES
-    ('Alex Morgan', 'technician@helpdesklite.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'technician'),
-    ('Jamie Rivera', 'employee@helpdesklite.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'employee');
+    ('Alex Morgan', 'technician@helpdesklite.local', '$2y$12$X2n58kFugyoSfMVrMFeqjOb5HGnZsStCBQUZiD3wOuCBe6.OC7sPC', 'technician'),
+    ('Jamie Rivera', 'employee@helpdesklite.local', '$2y$12$X2n58kFugyoSfMVrMFeqjOb5HGnZsStCBQUZiD3wOuCBe6.OC7sPC', 'employee');
