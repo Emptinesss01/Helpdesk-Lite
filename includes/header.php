@@ -11,6 +11,7 @@ $flashMessage = take_flash();
     <meta name="color-scheme" content="light">
     <title><?= e($pageTitle) ?> | HelpDesk Lite</title>
     <link rel="stylesheet" href="<?= e(app_url('assets/css/style.css')) ?>">
+    <script src="<?= e(app_url('assets/js/app.js')) ?>" defer></script>
 </head>
 <body>
 <?php if ($user !== null): ?>
@@ -18,17 +19,12 @@ $flashMessage = take_flash();
         <?php require __DIR__ . '/sidebar.php'; ?>
         <div class="main-column">
             <header class="topbar">
-                <div>
-                    <p class="eyebrow">IT SERVICE DESK</p>
-                    <h1><?= e($pageTitle) ?></h1>
-                </div>
                 <div class="user-menu">
-                    <div class="avatar" aria-hidden="true"><?= e(strtoupper(substr($user['name'], 0, 1))) ?></div>
                     <div class="user-details">
                         <strong><?= e($user['name']) ?></strong>
                         <span><?= e(ucfirst($user['role'])) ?></span>
                     </div>
-                    <form method="post" action="<?= e(app_url('logout.php')) ?>">
+                    <form method="post" action="<?= e(app_url('logout.php')) ?>" data-loading-label="Signing out...">
                         <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                         <button class="button button-quiet" type="submit">Sign out</button>
                     </form>

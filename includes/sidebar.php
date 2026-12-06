@@ -1,7 +1,7 @@
 <aside class="sidebar">
     <a class="brand" href="<?= e(app_url('index.php')) ?>">
         <span class="brand-mark" aria-hidden="true">H</span>
-        <span>HelpDesk <strong>Lite</strong></span>
+        <span>HelpDesk <strong>Lite</strong><small>Support desk</small></span>
     </a>
     <div class="sidebar-section-label">WORKSPACE</div>
     <nav aria-label="Main navigation">

@@ -77,53 +77,32 @@ $activityLabels = [
 ?>
 <section class="page-heading heading-row">
     <div>
-        <p class="eyebrow"><?= $isTechnician ? 'SERVICE DESK OVERVIEW' : 'REQUESTER OVERVIEW' ?></p>
-        <h2><?= $isTechnician ? 'Good to see you, ' : 'Welcome back, ' ?><?= e(current_user()['name']) ?></h2>
-        <p class="muted"><?= $isTechnician ? 'Here is the latest activity across the support queue.' : 'Track the progress of your support requests.' ?></p>
+        <h2><?= $isTechnician ? 'The service desk' : 'Your support requests' ?></h2>
+        <p class="muted"><?= $isTechnician ? 'A current view of the team’s workload.' : 'A current view of your open and resolved requests.' ?></p>
     </div>
-    <a class="button button-primary" href="<?= e(app_url('pages/create-ticket.php')) ?>">Create ticket</a>
+    <a class="button button-primary" href="<?= e(app_url('pages/create-ticket.php')) ?>">New ticket</a>
 </section>
 
 <section class="metric-grid" aria-label="Ticket statistics">
     <article class="metric-card">
-        <span class="metric-icon metric-blue" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"></path><path d="M8 9h8M8 13h8"></path></svg>
-        </span>
         <span class="metric-label">Total tickets</span>
         <strong><?= e((int) $metrics['total']) ?></strong>
-        <span class="metric-footnote">All recorded requests</span>
     </article>
     <article class="metric-card">
-        <span class="metric-icon metric-amber" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-        </span>
         <span class="metric-label">Open</span>
         <strong><?= e((int) $metrics['open_count']) ?></strong>
-        <span class="metric-footnote">Awaiting support</span>
     </article>
     <article class="metric-card">
-        <span class="metric-icon metric-purple" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"></path><path d="m16.2 7.8 2.9-2.9"></path><path d="M18 12h4"></path><path d="m16.2 16.2 2.9 2.9"></path><path d="M12 18v4"></path><path d="m4.9 19.1 2.9-2.9"></path><path d="M2 12h4"></path><path d="m4.9 4.9 2.9 2.9"></path></svg>
-        </span>
         <span class="metric-label">In progress</span>
         <strong><?= e((int) $metrics['progress_count']) ?></strong>
-        <span class="metric-footnote">Being worked on</span>
     </article>
     <article class="metric-card">
-        <span class="metric-icon metric-green" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
-        </span>
         <span class="metric-label">Resolved</span>
         <strong><?= e((int) $metrics['resolved_count']) ?></strong>
-        <span class="metric-footnote">Marked resolved</span>
     </article>
     <article class="metric-card">
-        <span class="metric-icon metric-red" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path><path d="M12 9v4M12 17h.01"></path></svg>
-        </span>
         <span class="metric-label">High priority</span>
         <strong><?= e((int) $metrics['high_count']) ?></strong>
-        <span class="metric-footnote">High or critical</span>
     </article>
 </section>
 
@@ -138,7 +117,6 @@ $activityLabels = [
             <div class="recent-ticket-list">
                 <?php foreach ($recentTickets as $ticket): ?>
                     <a class="recent-ticket" href="<?= e(app_url('pages/ticket-details.php?id=' . $ticket['id'])) ?>">
-                        <span class="recent-ticket-icon" aria-hidden="true">#</span>
                         <span class="recent-ticket-main">
                             <strong><?= e($ticket['title']) ?></strong>
                             <span>HD-<?= e(str_pad((string) $ticket['id'], 6, '0', STR_PAD_LEFT)) ?> | <?= e($ticket['requester_name']) ?> | <?= e(date('M j', strtotime($ticket['created_at']))) ?></span>

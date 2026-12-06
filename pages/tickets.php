@@ -71,11 +71,10 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-heading heading-row">
     <div>
-        <p class="eyebrow"><?= $scope === 'all' ? 'SERVICE DESK QUEUE' : 'REQUEST TRACKER' ?></p>
-        <h2><?= $scope === 'all' ? 'Every ticket, in one place' : 'Your support requests' ?></h2>
+        <h2><?= $scope === 'all' ? 'All tickets' : 'Submitted by you' ?></h2>
         <p class="muted"><?= count($tickets) ?> <?= count($tickets) === 1 ? 'ticket' : 'tickets' ?> found</p>
     </div>
-    <a class="button button-primary" href="<?= e(app_url('pages/create-ticket.php')) ?>">Create ticket</a>
+    <a class="button button-primary" href="<?= e(app_url('pages/create-ticket.php')) ?>">New ticket</a>
 </section>
 
 <section class="panel">

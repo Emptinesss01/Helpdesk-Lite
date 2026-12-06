@@ -42,9 +42,8 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-heading heading-row">
     <div>
-        <p class="eyebrow">SERVICE DESK ANALYTICS</p>
-        <h2>Ticket reports</h2>
-        <p class="muted">A live view of workload, priorities, and resolution performance.</p>
+        <h2>Workload and resolution</h2>
+        <p class="muted">Ticket volume and time to resolution, based on recorded activity.</p>
     </div>
     <span class="report-total"><?= e($totalTickets) ?> total tickets</span>
 </section>

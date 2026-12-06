@@ -66,9 +66,8 @@ require __DIR__ . '/includes/header.php';
         <span class="brand-mark" aria-hidden="true">H</span>
         <span>HelpDesk <strong>Lite</strong></span>
     </a>
-    <p class="eyebrow">WELCOME BACK</p>
     <h1>Sign in to your workspace</h1>
-    <p class="muted">Access your support desk and keep work moving.</p>
+    <p class="muted">Use your work account to continue.</p>
 
     <?php if ($error !== ''): ?>
         <div class="alert alert-error" role="alert"><?= e($error) ?></div>

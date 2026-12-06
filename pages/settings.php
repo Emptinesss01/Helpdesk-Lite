@@ -10,14 +10,13 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-heading">
     <div>
-        <p class="eyebrow">PERSONAL ACCOUNT</p>
         <h2>Account settings</h2>
-        <p class="muted">Update your profile information or change your password.</p>
+        <p class="muted">Update your name, email, or password.</p>
     </div>
 </section>
 <section class="panel form-panel settings-panel">
     <div class="panel-heading"><div><h3>Profile details</h3><p class="muted">Your role is managed by an IT technician.</p></div></div>
-    <form method="post" action="<?= e(app_url('actions/update-profile.php')) ?>" class="form-grid">
+    <form method="post" action="<?= e(app_url('actions/update-profile.php')) ?>" class="form-grid" data-loading-label="Saving...">
         <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
         <div class="field"><label for="profile-name">Full name</label><input id="profile-name" name="name" type="text" maxlength="120" required value="<?= e(current_user()['name']) ?>"></div>
         <div class="field"><label for="profile-email">Work email</label><input id="profile-email" name="email" type="email" maxlength="190" required value="<?= e(current_user()['email']) ?>"></div>

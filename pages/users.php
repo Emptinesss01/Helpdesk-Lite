@@ -46,15 +46,14 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-heading heading-row">
     <div>
-        <p class="eyebrow">ACCOUNT DIRECTORY</p>
         <h2>Manage users</h2>
-        <p class="muted">Create accounts, update access, and deactivate users who no longer need access.</p>
+        <p class="muted">Create accounts and manage access for the people using the service desk.</p>
     </div>
 </section>
 
 <section class="panel user-create-panel">
     <div class="panel-heading"><div><h3>Add a user</h3><p class="muted">New accounts can sign in as soon as they are created.</p></div></div>
-    <form method="post" action="<?= e(app_url('actions/create-user.php')) ?>" class="user-create-form">
+    <form method="post" action="<?= e(app_url('actions/create-user.php')) ?>" class="user-create-form" data-loading-label="Creating...">
         <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
         <div class="field"><label for="new-name">Full name</label><input id="new-name" name="name" type="text" maxlength="120" required></div>
         <div class="field"><label for="new-email">Work email</label><input id="new-email" name="email" type="email" maxlength="190" required></div>
@@ -96,11 +95,10 @@ require __DIR__ . '/../includes/header.php';
                 <?php $isCurrentUser = (int) $account['id'] === current_user()['id']; ?>
                 <article class="user-card">
                     <div class="user-card-heading">
-                        <div class="user-card-avatar" aria-hidden="true"><?= e(strtoupper(substr($account['name'], 0, 1))) ?></div>
                         <div class="user-card-identity"><strong><?= e($account['name']) ?></strong><span><?= e($account['email']) ?></span></div>
                         <span class="account-state <?= (bool) $account['is_active'] ? 'account-active' : 'account-inactive' ?>"><?= (bool) $account['is_active'] ? 'Active' : 'Inactive' ?></span>
                     </div>
-                    <form method="post" action="<?= e(app_url('actions/update-user.php')) ?>" class="user-edit-form">
+                    <form method="post" action="<?= e(app_url('actions/update-user.php')) ?>" class="user-edit-form" data-loading-label="Saving...">
                         <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                         <input type="hidden" name="user_id" value="<?= e($account['id']) ?>">
                         <label for="user-name-<?= e($account['id']) ?>">Full name</label>

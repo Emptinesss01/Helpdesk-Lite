@@ -22,13 +22,12 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-heading">
     <div>
-        <p class="eyebrow">SUPPORT REQUEST</p>
-        <h2>Tell us what's going on</h2>
-        <p class="muted">Share enough detail for the support team to investigate.</p>
+        <h2>New support request</h2>
+        <p class="muted">Describe the issue and include anything you have already tried.</p>
     </div>
 </section>
 <section class="panel form-panel">
-    <form method="post" action="<?= e(app_url('actions/create-ticket.php')) ?>" class="form-grid">
+    <form method="post" action="<?= e(app_url('actions/create-ticket.php')) ?>" class="form-grid" data-loading-label="Submitting...">
         <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
         <?php if (current_user()['role'] === 'technician'): ?>
             <div class="field field-full">

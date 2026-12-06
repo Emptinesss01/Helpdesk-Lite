@@ -84,7 +84,7 @@ $historyLabels = [
 </div>
 <section class="detail-heading">
     <div>
-        <p class="eyebrow">HD-<?= e(str_pad((string) $ticket['id'], 6, '0', STR_PAD_LEFT)) ?> <span class="separator">/</span> <?= e($ticket['category']) ?></p>
+        <p class="ticket-kicker">HD-<?= e(str_pad((string) $ticket['id'], 6, '0', STR_PAD_LEFT)) ?> <span class="separator">/</span> <?= e($ticket['category']) ?></p>
         <h2><?= e($ticket['title']) ?></h2>
         <p class="muted">Submitted <?= e(date('M j, Y \a\t g:i A', strtotime($ticket['created_at']))) ?></p>
     </div>
@@ -118,7 +118,6 @@ $historyLabels = [
                 <div class="comment-list">
                     <?php foreach ($comments as $comment): ?>
                         <article class="comment-item <?= $comment['visibility'] === 'internal' ? 'comment-internal' : '' ?>">
-                            <div class="comment-avatar" aria-hidden="true"><?= e(strtoupper(substr($comment['author_name'], 0, 1))) ?></div>
                             <div class="comment-content">
                                 <div class="comment-meta">
                                     <strong><?= e($comment['author_name']) ?></strong>
@@ -134,7 +133,7 @@ $historyLabels = [
             <?php endif; ?>
 
             <?php if ($ticket['status'] !== 'Closed' || $isTechnician): ?>
-                <form method="post" action="<?= e(app_url('actions/add-comment.php')) ?>" class="comment-form">
+                <form method="post" action="<?= e(app_url('actions/add-comment.php')) ?>" class="comment-form" data-loading-label="Posting...">
                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                     <input type="hidden" name="ticket_id" value="<?= e($ticket['id']) ?>">
                     <label for="comment-body"><?= $isTechnician ? 'Add an update or troubleshooting note' : 'Add information to your ticket' ?></label>
@@ -197,7 +196,7 @@ $historyLabels = [
         <?php if ($isTechnician): ?>
             <section class="panel detail-panel">
                 <div class="panel-heading"><h3>Manage ticket</h3></div>
-                <form method="post" action="<?= e(app_url('actions/update-ticket.php')) ?>" class="manage-form">
+                <form method="post" action="<?= e(app_url('actions/update-ticket.php')) ?>" class="manage-form" data-loading-label="Saving...">
                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                     <input type="hidden" name="ticket_id" value="<?= e($ticket['id']) ?>">
                     <label for="edit-title">Title</label>
