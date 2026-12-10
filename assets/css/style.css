@@ -362,10 +362,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .sidebar { position: relative; width: 100%; height: auto; min-height: 0; padding: 13px 18px 0; }
     .brand { justify-content: flex-start; }
     .sidebar-section-label { display: none; }
-    .sidebar nav { display: flex; width: auto; gap: 2px; overflow-x: auto; margin: 14px -18px 0; padding: 0 12px 8px; scrollbar-width: none; }
-    .sidebar nav::-webkit-scrollbar { display: none; }
-    .nav-link { flex: 0 0 auto; min-height: 35px; padding: 7px 9px; border-left: 0; border-bottom: 2px solid transparent; font-size: 10px; white-space: nowrap; }
-    .nav-link.is-active { border-bottom-color: #e89470; }
+    .sidebar nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 3px 4px; margin: 14px -18px 0; padding: 0 10px 10px; }
+    .nav-link { min-width: 0; min-height: 36px; gap: 7px; padding: 7px 8px; border-left: 2px solid transparent; border-bottom: 0; font-size: 10px; white-space: nowrap; }
+    .nav-link.is-active { border-left-color: #e89470; }
     .nav-icon { width: 14px; height: 14px; flex-basis: 14px; }
     .sidebar-note { display: none; }
     .topbar { min-height: 55px; padding: 9px 17px; }
